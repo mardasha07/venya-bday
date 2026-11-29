@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6f53e6">
-<title>Prime till 30: Веня</title>
+<title>Я никогда не… Venya Edition</title>
+<meta property="og:title" content="Я никогда не… Venya Edition">
+<meta name="description" content="Игра на 30-летие Вени: 15 фактов, у кого больше совпадений, тот забирает супер-приз">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +16,7 @@
    COLOUR sunburst purple ground, sticker white, hot pink for "делал", party yellow for 30 and scores, near-black player glass
    TYPE Nunito 900 for chunky sticker lettering + Manrope for the player
    LAYOUT phone: one column — progress, player card, two big answer stickers; wider screens keep the same 460px column centred */
-:root{color-scheme:light;--p:#6f53e6;--p2:#5c40d8;--deep:#2e1b8c;--pink:#ff5fb6;--pinkd:#d93a8f;--sun:#ffd23f;--glass:#2b2427;--grey:#a59ea2;--ink:#fff}
+:root{color-scheme:light;--p:#6f53e6;--p2:#5c40d8;--deep:#2e1b8c;--pink:#ff5fb6;--pinkd:#d93a8f;--sun:#ffd23f;--sky:#2fb4ff;--skyd:#1679c4;--glass:#2b2427;--grey:#a59ea2;--ink:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--p);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -48,10 +50,10 @@ button:disabled{opacity:.35;cursor:default}
 .prog{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
 .prog i{height:8px;border-radius:4px;background:rgba(255,255,255,.28)}
 .prog i.y{background:var(--pink)}
-.prog i.n{background:#fff}
+.prog i.n{background:var(--sky)}
 .prog i.c{background:var(--sun);box-shadow:0 0 0 2px #fff}
-.toprow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:14px}
-.toprow .disp{font-size:22px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.restart{background:rgba(46,27,140,.55);color:#fff;font-weight:700;font-size:14px;min-height:44px;padding:0 14px;border-radius:14px}
 .toprow span{color:rgba(255,255,255,.85)}
 .player{background:var(--glass);border-radius:30px;padding:22px 22px 18px;box-shadow:0 14px 30px rgba(30,15,90,.45);position:relative}
 .player .head{display:flex;justify-content:space-between;align-items:center;color:var(--grey);font-weight:700;font-size:14px}
@@ -72,11 +74,10 @@ button:disabled{opacity:.35;cursor:default}
 .ans{display:grid;gap:12px;margin-top:4px}
 .yes,.no{min-height:72px;font-weight:800;font-size:21px;border:4px solid #fff;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .yes{background:var(--pink);color:#fff;box-shadow:0 6px 0 var(--pinkd)}
-.no{background:#fff;color:var(--deep);box-shadow:0 6px 0 var(--deep)}
-.yes small,.no small{font-size:13px;font-weight:700;opacity:.8;margin-top:3px}
+.no{background:var(--sky);color:#fff;box-shadow:0 6px 0 var(--skyd)}
 .yes:active,.no:active{transform:translateY(4px);box-shadow:none}
 .yes.on{box-shadow:0 6px 0 var(--pinkd),0 0 0 4px var(--sun)}
-.no.on{box-shadow:0 6px 0 var(--deep),0 0 0 4px var(--sun)}
+.no.on{box-shadow:0 6px 0 var(--skyd),0 0 0 4px var(--sun)}
 .swap{animation:swap .32s ease-out}
 @keyframes swap{from{transform:translateX(26px) rotate(1.5deg);opacity:0}to{transform:none;opacity:1}}
 /* final */
@@ -125,7 +126,7 @@ button:disabled{opacity:.35;cursor:default}
 
   <!-- PLAY -->
   <section id="play" hidden>
-    <div class="toprow"><span class="disp white">Prime till 30</span><span id="who"></span></div>
+    <div class="toprow"><button class="restart" id="bRestart">↺ Начать сначала</button><span id="who"></span></div>
     <div class="prog" id="prog" aria-hidden="true"></div>
     <div class="rel" style="margin-top:6px">
       <div class="player" id="player">
@@ -144,8 +145,8 @@ button:disabled{opacity:.35;cursor:default}
       <svg class="sticker" style="--s:38px;--r:-16deg;left:-12px;bottom:-14px"><use href="#star" fill="#fff" stroke="#fff" stroke-width="14"/><use href="#star" fill="#ffd23f"/></svg>
     </div>
     <div class="ans">
-      <button class="yes" id="bYes">Я тоже делал(а)<small>I have</small></button>
-      <button class="no" id="bNo">Не делал(а)<small>I haven't</small></button>
+      <button class="yes" id="bYes">Я тоже делал(а)</button>
+      <button class="no" id="bNo">Не делал(а)</button>
     </div>
   </section>
 
@@ -164,7 +165,6 @@ button:disabled{opacity:.35;cursor:default}
       <div class="wave" id="wave" aria-hidden="true"></div>
       <div class="times"><span>Трек 1</span><span>Трек 15</span></div>
     </div>
-    <p class="show">Покажи этот экран Даше. Больше всех совпадений = супер-приз</p>
     <div class="foot">
       <button id="bEdit">← Изменить ответы</button>
       <button id="bReset">Сыграть заново</button>
@@ -193,10 +193,10 @@ const QUESTIONS = [
   "Веня ходил весь день в пижаме и пледе"
 ];
 const RANKS = [
-  [12, "Веня из параллельной вселенной", "Подозрительно похожи. Проверьте паспорта."],
-  [8, "Участник группы", "Вы бы отлично съездили в тур."],
-  [4, "Фанат с первого ряда", "Кое-что общее есть. Пропуск на бэкстейдж твой."],
-  [0, "Случайный слушатель", "Вы с Веней из разных плейлистов. Зато интересно!"]
+  [12, "Веня 2.0", "Вы с Веней похожи как две капли воды. Подозрительно!"],
+  [8, "Свой человек", "У вас с Веней очень много общего. Сразу видно, свой человек."],
+  [4, "Есть контакт", "Кое-что общее у вас с Веней уже есть. Остальное наверстаете!"],
+  [0, "Противоположности притягиваются", "У вас с Веней совсем разный опыт, значит, вам точно есть о чём поговорить."]
 ];
 const N = QUESTIONS.length, KEY = "venya30-v2";
 const $ = id => document.getElementById(id);
@@ -286,6 +286,11 @@ let arm = 0;
 $("bReset").onclick = () => {
   if (Date.now() - arm > 3000) { arm = Date.now(); toast("Нажми ещё раз, чтобы стереть ответы"); return; }
   S = { name:S.name, a:Array(N).fill(null), cur:0, view:"play" }; save(); show("play");
+};
+let armR = 0;
+$("bRestart").onclick = () => {
+  if (Date.now() - armR > 3000) { armR = Date.now(); toast("Нажми ещё раз: ответы сотрутся"); return; }
+  S = { name:S.name, a:Array(N).fill(null), cur:0, view:"start" }; save(); $("nameIn").value = S.name || ""; show("start");
 };
 document.addEventListener("keydown", e => {
   if ($("play").hidden) return;
